@@ -138,11 +138,11 @@ onBeforeUnmount(() => {
 
 <template>
   <TMenu>
-    <NavBtn class="dropdown" @click="loadNotifications">
+    <NavBtn class="dropdown" aria-label="Open notifications" @click="loadNotifications">
       <BellRing
         class="inline-block size-5 stroke-1 fill-slate-100 group-data-[topbar=dark]:fill-topbar-item-bg-hover-dark group-data-[topbar=brand]:fill-topbar-item-bg-hover-brand"
       />
-      <span v-if="unreadCount" class="absolute top-0 right-0 flex min-w-[1rem] h-4 px-1 items-center justify-center rounded-full bg-sky-500 text-[10px] font-bold text-white">
+      <span v-if="unreadCount" class="absolute top-0 right-0 flex min-w-[1rem] h-4 px-1 items-center justify-center rounded-full bg-sky-700 text-[10px] font-bold text-white">
         {{ unreadCount > 9 ? '9+' : unreadCount }}
       </span>
     </NavBtn>
