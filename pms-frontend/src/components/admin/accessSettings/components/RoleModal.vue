@@ -90,12 +90,12 @@ const handleSubmit = async () => {
 
 <template>
   <div class="fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 flex items-center justify-center z-50 p-4 !mt-0">
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-hidden border border-gray-200 dark:border-gray-700">
+    <div role="dialog" aria-labelledby="RoleModal-title" class="relative flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-hidden border border-gray-200 dark:border-gray-700">
       
       <!-- Header -->
-      <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex shrink-0 items-center justify-between gap-3 p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
         <div>
-          <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+          <h2 id="RoleModal-title" class="text-xl font-semibold text-gray-900 dark:text-gray-100">
             {{ modalTitle }}
           </h2>
           <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
@@ -103,8 +103,10 @@ const handleSubmit = async () => {
           </p>
         </div>
         <button
+          type="button"
+          aria-label="Close form"
           @click="closeModal"
-          class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+          class="shrink-0 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           :disabled="loading"
         >
           <X :size="20" class="text-gray-500 dark:text-gray-400" />
@@ -122,7 +124,7 @@ const handleSubmit = async () => {
       </div>
       
       <!-- Form Content -->
-      <div class="p-6 overflow-y-auto max-h-[calc(90vh-180px)] modal-scroll">
+      <div class="min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain modal-scroll">
         <form @submit.prevent="handleSubmit" class="space-y-4">
           <div>
             <label for="role-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
@@ -166,7 +168,7 @@ const handleSubmit = async () => {
       </div>
       
       <!-- Footer -->
-      <div class="flex justify-end gap-3 p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30">
+      <div class="flex shrink-0 flex-wrap justify-end gap-3 p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30">
         <button
           @click="closeModal"
           class="px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm font-medium disabled:opacity-50"

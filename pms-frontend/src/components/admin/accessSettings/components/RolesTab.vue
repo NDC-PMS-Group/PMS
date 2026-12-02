@@ -129,10 +129,10 @@ const deleteRole = async (roleId: number) => {
 
 <template>
   <div class="space-y-4">
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap justify-between items-start gap-3">
       <div>
         <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Roles Management</h2>
-        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Assign module permissions to the roles used by the PMS workflow.</p>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Edit permissions beside each role. System role names are protected; custom role names and descriptions can be edited.</p>
       </div>
       <button
         v-if="canCreate(permissionKey)"
@@ -145,22 +145,21 @@ const deleteRole = async (roleId: number) => {
     </div>
 
     <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-      <div class="overflow-auto">
+      <div class="overflow-auto" tabindex="0" role="region" aria-label="Roles and permissions">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
           <thead class="bg-white dark:bg-gray-900">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Role Name</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Role &amp; Actions</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Purpose in PMS</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Workflow Use</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Type</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Access</th>
               <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Users</th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody class=" divide-y divide-gray-200 dark:divide-gray-700">
             <tr v-if="loading">
-              <td colspan="7" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
+              <td colspan="6" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
                 <div class="flex flex-col items-center">
                   <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 dark:border-blue-400 mb-2"></div>
                   Loading roles...
@@ -168,7 +167,7 @@ const deleteRole = async (roleId: number) => {
               </td>
             </tr>
             <tr v-else-if="roles.length === 0">
-              <td colspan="7" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
+              <td colspan="6" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">
                 No roles found
               </td>
             </tr>
@@ -179,6 +178,38 @@ const deleteRole = async (roleId: number) => {
                   <div>
                     <div class="text-sm font-semibold text-gray-900 dark:text-white">{{ role.name }}</div>
                     <div class="text-xs text-gray-500 dark:text-gray-400">{{ role.permissions?.length || 0 }} permissions</div>
+                  </div>
+                </div>
+                <div class="mt-3 flex flex-col items-start gap-2">
+                  <button
+                    v-if="canUpdate(permissionKey)"
+                    type="button"
+                    :aria-label="'Edit permissions for ' + role.name"
+                    @click="emit('open-assignment-modal', role)"
+                    class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                  >
+                    <Key :size="15" aria-hidden="true" />
+                    Edit permissions
+                  </button>
+                  <div v-if="!role.is_system_role" class="flex flex-wrap gap-2">
+                    <button
+                      v-if="canUpdate(permissionKey)"
+                      type="button"
+                      :aria-label="'Edit role ' + role.name"
+                      @click="emit('open-role-modal', role)"
+                      class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gray-200 px-2 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-100"
+                    >
+                      <Pencil :size="14" aria-hidden="true" /> Edit role
+                    </button>
+                    <button
+                      v-if="canDelete(permissionKey)"
+                      type="button"
+                      :aria-label="'Delete role ' + role.name"
+                      @click="deleteRole(role.id)"
+                      class="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-red-200 px-2 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 :size="14" aria-hidden="true" /> Delete
+                    </button>
                   </div>
                 </div>
               </td>
@@ -212,31 +243,7 @@ const deleteRole = async (roleId: number) => {
                   {{ role.users_count || 0 }} users
                 </span>
               </td>
-              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                <button
-                  @click="emit('open-assignment-modal', role)"
-                  class="text-purple-600 dark:text-purple-400 hover:text-purple-900 dark:hover:text-purple-300"
-                  title="Assign Permissions"
-                >
-                  <Key :size="18" />
-                </button>
-                <button
-                  v-if="canUpdate(permissionKey) && !role.is_system_role"
-                  @click="emit('open-role-modal', role)"
-                  class="text-blue-600 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300"
-                  title="Edit"
-                >
-                  <Pencil :size="18" />
-                </button>
-                <button
-                  v-if="canDelete(permissionKey) && !role.is_system_role"
-                  @click="deleteRole(role.id)"
-                  class="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300"
-                  title="Delete"
-                >
-                  <Trash2 :size="18" />
-                </button>
-              </td>
+
             </tr>
           </tbody>
         </table>

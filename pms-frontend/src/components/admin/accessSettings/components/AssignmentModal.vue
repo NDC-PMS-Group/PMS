@@ -181,13 +181,13 @@ const handleSubmit = async () => {
 
 <template>
   <div class="fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 flex items-center justify-center z-50 p-4 !mt-0">
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-hidden border border-gray-200 dark:border-gray-700">
+    <div role="dialog" aria-labelledby="AssignmentModal-title" class="relative flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-3xl max-h-[calc(100dvh-2rem)] overflow-hidden border border-gray-200 dark:border-gray-700">
       
       <!-- Header -->
-      <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex shrink-0 items-center justify-between gap-3 p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
         <div>
-          <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            Assign Permissions
+          <h2 id="AssignmentModal-title" class="text-xl font-semibold text-gray-900 dark:text-gray-100">
+            Edit permissions
           </h2>
           <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Manage permissions for <span class="font-medium text-blue-600 dark:text-blue-400">{{ role?.name }}</span>
@@ -198,8 +198,10 @@ const handleSubmit = async () => {
           </p>
         </div>
         <button
+          type="button"
+          aria-label="Close form"
           @click="closeModal"
-          class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+          class="shrink-0 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           :disabled="loading"
         >
           <X :size="20" class="text-gray-500 dark:text-gray-400" />
@@ -217,7 +219,7 @@ const handleSubmit = async () => {
       </div>
       
       <!-- Form Content -->
-      <div class="p-6 overflow-y-auto max-h-[calc(90vh-220px)] modal-scroll">
+      <div class="min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain modal-scroll">
         <div class="space-y-4">
           <div
             v-for="group in groupedPermissions"
@@ -259,7 +261,7 @@ const handleSubmit = async () => {
       </div>
       
       <!-- Footer -->
-      <div class="flex justify-between items-center gap-3 p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30">
+      <div class="flex shrink-0 flex-wrap justify-between items-center gap-3 p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30">
         <p class="text-sm text-gray-600 dark:text-gray-400">
           <span class="font-medium text-gray-900 dark:text-white">{{ selectedPermissionIds.size }}</span> 
           permission(s) selected
