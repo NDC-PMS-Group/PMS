@@ -617,8 +617,9 @@ const sectionLabels: Record<string, string> = {
     <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/40">
       <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div class="min-w-0">
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Select workflow</label>
+        <label for="soi-workflow" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Select workflow</label>
           <select
+            id="soi-workflow"
             v-model="selectedTrack"
             class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           >
@@ -666,12 +667,12 @@ const sectionLabels: Record<string, string> = {
     </div>
 
     <div v-else class="max-w-4xl mx-auto space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
         <div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white">Workflow approvals, requirements, and work-plan tasks</h3>
-          <p class="text-xs text-slate-500">Drag steps to reorder the approval sequence. Required documents and work-plan task templates stay grouped under each SOI phase.</p>
+          <p class="text-xs leading-relaxed text-slate-600">Drag steps to reorder the approval sequence. Required documents and work-plan task templates stay grouped under each SOI phase.</p>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <button
             @click="openAddStep"
             class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -689,11 +690,11 @@ const sectionLabels: Record<string, string> = {
         </div>
       </div>
 
-      <div v-if="!currentWorkflow?.steps?.length" class="text-center p-12 text-slate-400 bg-white border border-slate-200 rounded-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div v-if="!currentWorkflow?.steps?.length" class="text-center p-12 text-slate-600 bg-white border border-slate-200 rounded-2xl dark:border-slate-800 dark:bg-slate-900">
         No steps found for this workflow. Add a step to begin.
       </div>
 
-      <div v-else class="relative pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-8 py-2 ml-4">
+      <div v-else class="relative pl-4 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-8 py-2 ml-4">
         <div 
           v-for="(step, idx) in currentWorkflow.steps" 
           :key="idx" 
@@ -705,7 +706,7 @@ const sectionLabels: Record<string, string> = {
         >
           <!-- Bullet node -->
           <span 
-            class="absolute -left-[43px] top-4 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ring-4 ring-white dark:ring-slate-950 border bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950 dark:text-blue-400 dark:border-blue-900"
+            class="absolute -left-[27px] sm:-left-[43px] top-4 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ring-4 ring-white dark:ring-slate-950 border bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950 dark:text-blue-400 dark:border-blue-900"
           >
             {{ idx + 1 }}
           </span>
@@ -713,13 +714,13 @@ const sectionLabels: Record<string, string> = {
           <div class="space-y-4">
             <!-- Step Card -->
             <div 
-              class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all dark:border-slate-800 dark:bg-slate-900"
+              class="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm transition-all dark:border-slate-800 dark:bg-slate-900"
             >
-              <div class="flex items-center justify-between gap-3">
-                <div class="min-w-0 flex items-center gap-3">
-                  <Menu :size="18" class="text-slate-400 drag-handle shrink-0 cursor-move" />
+              <div class="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3">
+                <div class="min-w-0 flex items-center gap-2 sm:gap-3">
+                  <Menu :size="18" class="text-slate-600 drag-handle shrink-0 cursor-move" />
                   <div class="min-w-0">
-                    <h4 class="text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-base font-bold text-slate-900 dark:text-white break-words">
                       {{ step.step_name }}
                     </h4>
                     <div class="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -745,7 +746,9 @@ const sectionLabels: Record<string, string> = {
                 <div class="flex items-center gap-2">
                   <button
                     @click="toggleStepExpanded(idx)"
-                    class="p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 rounded-lg dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    :aria-expanded="isStepExpanded(idx)"
+                    :aria-label="'Checklist for ' + step.step_name"
+                    class="p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-700 rounded-lg dark:hover:bg-slate-800 dark:hover:text-slate-200"
                   >
                     <component :is="isStepExpanded(idx) ? ChevronUp : ChevronDown" :size="16" />
                   </button>
@@ -768,21 +771,23 @@ const sectionLabels: Record<string, string> = {
             <!-- Inline Checklists (Collapsible step child components) -->
             <div 
               v-show="isStepExpanded(idx)"
-              class="ml-6 pl-6 border-l border-slate-200 dark:border-slate-800 space-y-4 pb-2"
+              class="ml-1 pl-2 sm:ml-6 sm:pl-6 border-l border-slate-200 dark:border-slate-800 space-y-4 pb-2"
             >
               <!-- 1. Work Plan Checklist -->
               <div class="space-y-3">
-                <div 
-                  @click="toggleTasksExpanded(idx)"
-                  class="flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition select-none"
-                >
-                  <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-450 flex items-center gap-1.5">
-                    <component :is="isTasksExpanded(idx) ? ChevronUp : ChevronDown" :size="14" class="text-slate-400" />
+                <div class="flex flex-wrap items-center justify-between gap-x-2">
+                  <button
+                    type="button"
+                    :aria-expanded="isTasksExpanded(idx)"
+                    @click="toggleTasksExpanded(idx)"
+                    class="flex flex-wrap items-center gap-1.5 rounded-lg p-2 text-left text-xs font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-100"
+                  >
+                    <component :is="isTasksExpanded(idx) ? ChevronUp : ChevronDown" :size="14" class="text-slate-600" />
                     <CheckSquare :size="14" /> Work-plan tasks
-                    <span class="ml-1 text-[10px] lowercase font-medium text-slate-400">
+                    <span class="ml-1 text-xs lowercase font-medium text-slate-600">
                       ({{ getTasksForSection(step.soi_section).length }} tasks)
                     </span>
-                  </h5>
+                  </button>
                   <button
                     @click.stop="openAddTask(step)"
                     class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400"
@@ -791,8 +796,8 @@ const sectionLabels: Record<string, string> = {
                   </button>
                 </div>
 
-                <div v-show="isTasksExpanded(idx)" class="space-y-2 pl-5 transition-all">
-                  <div v-if="!getTasksForSection(step.soi_section).length" class="text-xs text-slate-400 italic pl-1">
+                <div v-show="isTasksExpanded(idx)" class="space-y-2 sm:pl-5 transition-all">
+                  <div v-if="!getTasksForSection(step.soi_section).length" class="text-xs text-slate-600 italic pl-1">
                     No tasks configured for this phase.
                   </div>
 
@@ -805,29 +810,29 @@ const sectionLabels: Record<string, string> = {
                       @dragend="draggingTaskId = null"
                       @dragover.prevent
                       @drop.prevent="dropTask(task)"
-                      class="group flex items-start justify-between gap-3 bg-slate-50/50 p-2.5 rounded-lg border border-slate-100/80 hover:border-slate-200 dark:bg-slate-900/30 dark:border-slate-850 dark:hover:border-slate-800"
+                      class="group flex items-start justify-between gap-3 bg-slate-50/50 p-2.5 rounded-lg border border-slate-100/80 hover:border-slate-200 dark:bg-slate-900/30 dark:border-slate-800"
                       :class="{
                         'ml-6 border-l-2 border-blue-200 dark:border-blue-900': task.parent_task_title,
                         'opacity-50': draggingTaskId === task.id,
                       }"
                     >
                       <div class="flex min-w-0 items-start gap-2">
-                        <GripVertical :size="15" class="mt-0.5 shrink-0 cursor-grab text-slate-400" aria-hidden="true" />
+                        <GripVertical :size="15" class="mt-0.5 shrink-0 cursor-grab text-slate-600" aria-hidden="true" />
                         <div class="min-w-0">
                         <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ task.title }}</span>
                         <p v-if="task.description" class="text-[11px] text-slate-500 mt-0.5">{{ task.description }}</p>
                         
                         <div class="flex items-center gap-2 mt-1.5 flex-wrap">
-                          <span class="rounded bg-slate-100 px-1 py-0.2 text-[9px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                          <span class="rounded bg-slate-100 px-1 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                             Role: {{ task.assigned_role }}
                           </span>
-                          <span class="rounded bg-blue-50/60 px-1 py-0.2 text-[9px] font-semibold text-blue-600 dark:bg-blue-950/20 dark:text-blue-400">
+                          <span class="rounded bg-blue-50/60 px-1 py-0.5 text-xs font-semibold text-blue-600 dark:bg-blue-950/20 dark:text-blue-400">
                             Day {{ task.days }} from application
                           </span>
-                          <span class="rounded bg-slate-100 px-1 py-0.2 text-[9px] font-semibold text-slate-650 dark:bg-slate-800 dark:text-slate-400">
+                          <span class="rounded bg-slate-100 px-1 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-400">
                             Priority: {{ task.priority }}
                           </span>
-                          <span v-if="task.is_milestone" class="rounded bg-purple-50 text-purple-650 px-1 py-0.2 text-[9px] font-semibold uppercase">
+                          <span v-if="task.is_milestone" class="rounded bg-purple-50 text-purple-650 px-1 py-0.5 text-xs font-semibold uppercase">
                             Milestone
                           </span>
                         </div>
@@ -839,7 +844,7 @@ const sectionLabels: Record<string, string> = {
                           type="button"
                           :disabled="savingTaskOrder"
                           title="Indent under previous task"
-                          class="p-1 text-slate-400 hover:text-blue-700 rounded disabled:opacity-40 dark:hover:text-blue-300"
+                          class="p-1 text-slate-600 hover:text-blue-700 rounded disabled:opacity-40 dark:hover:text-blue-300"
                           @click="indentTask(task)"
                         >
                           <Indent :size="13" />
@@ -848,21 +853,21 @@ const sectionLabels: Record<string, string> = {
                           type="button"
                           :disabled="savingTaskOrder || !task.parent_task_title"
                           title="Outdent to parent level"
-                          class="p-1 text-slate-400 hover:text-blue-700 rounded disabled:opacity-30 dark:hover:text-blue-300"
+                          class="p-1 text-slate-600 hover:text-blue-700 rounded disabled:opacity-30 dark:hover:text-blue-300"
                           @click="outdentTask(task)"
                         >
                           <Outdent :size="13" />
                         </button>
                         <button
                           @click="openEditTask(task)"
-                          class="p-1 text-slate-400 hover:text-slate-700 rounded dark:hover:text-white"
+                          class="p-1 text-slate-600 hover:text-slate-700 rounded dark:hover:text-white"
                         >
                           <Edit3 :size="12" />
                         </button>
                         <button
                           v-if="task.id"
                           @click="handleDeleteTask(task.id)"
-                          class="p-1 text-red-400 hover:text-red-600 rounded"
+                          class="p-1 text-red-600 hover:text-red-700 rounded"
                         >
                           <Trash2 :size="12" />
                         </button>
@@ -874,17 +879,19 @@ const sectionLabels: Record<string, string> = {
 
               <!-- 2. Required Files Checklist -->
               <div class="space-y-3">
-                <div 
-                  @click="toggleRequirementsExpanded(idx)"
-                  class="flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 p-2 rounded-xl transition select-none"
-                >
-                  <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-450 flex items-center gap-1.5">
-                    <component :is="isRequirementsExpanded(idx) ? ChevronUp : ChevronDown" :size="14" class="text-slate-400" />
+                <div class="flex flex-wrap items-center justify-between gap-x-2">
+                  <button
+                    type="button"
+                    :aria-expanded="isRequirementsExpanded(idx)"
+                    @click="toggleRequirementsExpanded(idx)"
+                    class="flex flex-wrap items-center gap-1.5 rounded-lg p-2 text-left text-xs font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-100"
+                  >
+                    <component :is="isRequirementsExpanded(idx) ? ChevronUp : ChevronDown" :size="14" class="text-slate-600" />
                     <FileText :size="14" /> Required documents
-                    <span class="ml-1 text-[10px] lowercase font-medium text-slate-400">
+                    <span class="ml-1 text-xs lowercase font-medium text-slate-600">
                       ({{ getRequirementsForSection(step.soi_section).length }} files)
                     </span>
-                  </h5>
+                  </button>
                   <button
                     @click.stop="openAddRequirement(step, idx)"
                     class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400"
@@ -893,8 +900,8 @@ const sectionLabels: Record<string, string> = {
                   </button>
                 </div>
 
-                <div v-show="isRequirementsExpanded(idx)" class="space-y-2 pl-5 transition-all">
-                  <div v-if="!getRequirementsForSection(step.soi_section).length" class="text-xs text-slate-400 italic pl-1">
+                <div v-show="isRequirementsExpanded(idx)" class="space-y-2 sm:pl-5 transition-all">
+                  <div v-if="!getRequirementsForSection(step.soi_section).length" class="text-xs text-slate-600 italic pl-1">
                     No required documents configured for this phase.
                   </div>
 
@@ -902,43 +909,45 @@ const sectionLabels: Record<string, string> = {
                     <div 
                       v-for="req in getRequirementsForSection(step.soi_section)" 
                       :key="req.id" 
-                      class="group flex items-start justify-between gap-3 bg-slate-50/50 p-2.5 rounded-lg border border-slate-100/80 hover:border-slate-200 dark:bg-slate-900/30 dark:border-slate-850 dark:hover:border-slate-800"
+                      class="group flex items-start justify-between gap-3 bg-slate-50/50 p-2.5 rounded-lg border border-slate-100/80 hover:border-slate-200 dark:bg-slate-900/30 dark:border-slate-800"
                     >
                       <div class="min-w-0">
                         <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">{{ req.item_name }}</span>
-                        <p v-if="req.group_name" class="text-[10px] text-slate-450 dark:text-slate-550 uppercase tracking-wide mt-0.5">{{ req.group_name }}</p>
+                        <p v-if="req.group_name" class="text-xs text-slate-600 dark:text-slate-400 uppercase tracking-wide mt-0.5">{{ req.group_name }}</p>
                         
                         <div class="flex items-center gap-2 mt-1.5 flex-wrap">
                           <span 
-                            class="rounded px-1.5 py-0.2 text-[9px] font-semibold uppercase tracking-wider"
+                            class="rounded px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wider"
                             :class="req.owner_type === 'internal' ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/30 dark:text-blue-400' : 'bg-purple-50 text-purple-600 dark:bg-purple-950/30 dark:text-purple-400'"
                           >
                             {{ req.owner_type === 'internal' ? 'NDC Action' : 'Proponent File' }}
                           </span>
-                          <span v-if="req.is_required" class="rounded bg-red-50 px-1.5 py-0.2 text-[9px] font-semibold text-red-650 dark:bg-red-950/20 dark:text-red-400">
+                          <span v-if="req.is_required" class="rounded bg-red-50 px-1.5 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950/20 dark:text-red-400">
                             Mandatory
                           </span>
                           <button 
                             v-if="req.template_file_path"
                             @click="downloadTemplate(req.template_file_path)"
-                            class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:underline dark:text-blue-400"
+                            class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline dark:text-blue-400"
                           >
                             <Download :size="10" /> Template
                           </button>
                         </div>
                       </div>
 
-                      <div class="flex items-center shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div class="flex items-center shrink-0">
                         <button
                           @click="openEditRequirement(req)"
-                          class="p-1 text-slate-400 hover:text-slate-700 rounded dark:hover:text-white"
+                          :aria-label="'Edit ' + req.item_name"
+                          class="p-1 text-slate-600 hover:text-slate-700 rounded dark:hover:text-white"
                         >
                           <Edit3 :size="12" />
                         </button>
                         <button
                           v-if="req.id"
                           @click="handleDeleteRequirement(req.id)"
-                          class="p-1 text-red-400 hover:text-red-600 rounded"
+                          :aria-label="'Delete ' + req.item_name"
+                          class="p-1 text-red-600 hover:text-red-700 rounded"
                         >
                           <Trash2 :size="12" />
                         </button>
@@ -997,7 +1006,7 @@ const sectionLabels: Record<string, string> = {
           <button
             type="button"
             aria-label="Close workflow form"
-            class="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-white"
+            class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-white"
             @click="showWorkflowModal = false"
           >
             <X :size="18" />

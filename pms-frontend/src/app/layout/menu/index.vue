@@ -365,7 +365,7 @@
               class="nav-section px-2.5 pt-4 pb-1.5 mt-2 first:mt-0"
               :class="{ 'hidden': layoutStore.isSidebarCollapsed }"
             >
-              <span class="text-[0.68rem] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.12em]">
+              <span class="text-[0.68rem] font-bold text-slate-600 dark:text-slate-500 uppercase tracking-[0.12em]">
                 {{ menuItem.title }}
               </span>
             </li>

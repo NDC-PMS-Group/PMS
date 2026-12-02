@@ -4,16 +4,16 @@
   import { useProfileStore } from '@/store/profile'
   import { computed, onMounted } from "vue";
 
-  import { useAvatar } from '@/composables/useAvatar'
+  import UserAvatar from '@/app/common/UserAvatar.vue'
 
   const profileStore = useProfileStore()
   const authStore = useAuthStore();
   const emailAddress = computed(() => authStore?.user?.email ?? "");
   const fullname = computed(
-    () => `${authStore?.user?.first_name} ${authStore?.user?.last_name}`
+    () => [authStore.user?.first_name, authStore.user?.last_name].filter(Boolean).join(" ")
   );
 
-  const { avatarUrl } = useAvatar(computed(() => profileStore.profile))
+  const avatarUser = computed(() => profileStore.profile || authStore.user)
 
   const logoutHandler = async () => {
     try {
@@ -36,49 +36,24 @@
   <TMenu>
     <div class="relative flex items-center dropdown h-header">
       <button
-        v-if="avatarUrl"
         type="button"
+        aria-label="Open account menu"
         class="inline-block p-0 transition-all duration-200 ease-linear bg-topbar rounded-full text-topbar-item dropdown-toggle btn hover:bg-topbar-item-bg-hover hover:text-topbar-item-hover group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:hover:bg-topbar-item-bg-hover-dark group-data-[topbar=dark]:hover:text-topbar-item-hover-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:hover:bg-topbar-item-bg-hover-brand group-data-[topbar=brand]:hover:text-topbar-item-hover-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:hover:bg-zink-600 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:hover:text-zink-50 group-data-[topbar=dark]:dark:text-zink-200"
         id="dropdownMenuButton"
         data-bs-toggle="dropdown"
       >
-        <div class="bg-pink-100 dark:bg-gray-900 rounded-full">
-          <img
-            :src="avatarUrl"
-            alt=""
-            class="object-cover size-[37.5px] rounded-full"
-          />
-        </div>
-      </button>
-      <button
-        v-else
-        type="button"
-        class="inline-block p-0 transition-all duration-200 ease-linear bg-topbar rounded-full text-topbar-item dropdown-toggle btn hover:bg-topbar-item-bg-hover hover:text-topbar-item-hover group-data-[topbar=dark]:text-topbar-item-dark group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:hover:bg-topbar-item-bg-hover-dark group-data-[topbar=dark]:hover:text-topbar-item-hover-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:hover:bg-topbar-item-bg-hover-brand group-data-[topbar=brand]:hover:text-topbar-item-hover-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:hover:bg-zink-600 group-data-[topbar=brand]:text-topbar-item-brand group-data-[topbar=dark]:dark:hover:text-zink-50 group-data-[topbar=dark]:dark:text-zink-200"
-        id="dropdownMenuButton"
-        data-bs-toggle="dropdown"
-      >
-        <div class="bg-pink-100 dark:bg-gray-900 rounded-full h-[37.5px] w-[37.5px]">
-        </div>
+        <UserAvatar :user="avatarUser" :size="38" />
       </button>
     </div>
 
     <template #content>
-      <div class="min-w-[14rem] p-4">
+      <div class="min-w-[14rem] max-w-[calc(100vw-1rem)] p-4">
         <a
           href="#!"
           class="flex gap-3 mb-3"
         >
-          <div class="relative inline-block shrink-0">
-            <div class="rounded bg-slate-100 dark:bg-zink-500">
-              <img
-                v-if="avatarUrl"
-                :src="avatarUrl"
-                alt=""
-                class="size-12 rounded object-cover"
-              />
-            </div>
-          </div>
-          <div>
+          <UserAvatar :user="avatarUser" :size="48" />
+          <div class="min-w-0 break-words">
             <h6
               class="mb-1 text-15"
               v-if="fullname"
@@ -86,7 +61,7 @@
               {{ fullname }}
             </h6>
             <p
-              class="text-slate-500 dark:text-zink-300"
+              class="break-all text-slate-600 dark:text-zink-300"
               v-if="emailAddress"
             >
               {{ emailAddress }}

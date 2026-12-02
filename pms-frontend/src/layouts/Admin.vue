@@ -4,7 +4,6 @@
   import { computed, watch, onMounted, onUnmounted } from "vue";
   import { useLayoutStore } from "@/store/layout";
   import { useRoute } from "vue-router";
-  import { SITE_MODE } from "@/app/const";
 
   const layoutStore = useLayoutStore();
   const route = useRoute();
@@ -52,14 +51,7 @@
     }
   });
 
-  // Theme handling
-  const isDark = computed(() => layoutStore.mode === SITE_MODE.DARK);
-  
-  // Apply theme on mount and when it changes
   onMounted(() => {
-    // Apply the persisted theme
-    applyTheme(layoutStore.mode);
-    
     // Set up resize listener
     window.addEventListener('resize', handleResize);
     
@@ -71,26 +63,10 @@
     window.removeEventListener('resize', handleResize);
   });
 
-  watch(() => layoutStore.mode, (newMode) => {
-    applyTheme(newMode);
-  });
-
-  const applyTheme = (mode: string) => {
-    if (mode === SITE_MODE.DARK) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
-  
-  const toggleTheme = () => {
-    const newMode = isDark.value ? SITE_MODE.LIGHT : SITE_MODE.DARK;
-    layoutStore.changeSiteMode(newMode);
-  };
 </script>
 
 <template>
-  <NavBar :isDark="isDark" @toggle-theme="toggleTheme" />
+  <NavBar />
   <MenuComponent />
 
   <div class="relative min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200 flex flex-col">

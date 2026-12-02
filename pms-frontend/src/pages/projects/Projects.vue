@@ -318,30 +318,30 @@
               </div>
               <div class="panel-body text-xs space-y-3 flex-1">
                 <div class="flex justify-between">
-                  <span class="text-gray-400">Proponent:</span>
+                  <span class="text-gray-600">Proponent:</span>
                   <span class="font-medium text-gray-700 dark:text-gray-300 truncate max-w-[150px]">{{ selectedCalendarProject.proponent_name || 'N/A' }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-400">Current Stage:</span>
+                  <span class="text-gray-600">Current Stage:</span>
                   <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 font-semibold">{{ selectedCalendarProject.current_stage?.name || 'N/A' }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-400">Status:</span>
+                  <span class="text-gray-600">Status:</span>
                   <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 font-semibold">{{ selectedCalendarProject.status?.name || 'N/A' }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-400">Cost:</span>
+                  <span class="text-gray-600">Cost:</span>
                   <span class="font-bold text-gray-800 dark:text-gray-200">{{ money(selectedCalendarProject.estimated_cost) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-400">Dates:</span>
+                  <span class="text-gray-600">Dates:</span>
                   <span class="text-gray-700 dark:text-gray-300">
                     {{ selectedCalendarProject.start_date ? fmtDate(selectedCalendarProject.start_date) : 'N/A' }} → {{ selectedCalendarProject.target_completion_date ? fmtDate(selectedCalendarProject.target_completion_date) : 'N/A' }}
                   </span>
                 </div>
                 <div class="progress-box space-y-1 pt-2">
                   <div class="flex justify-between text-[11px]">
-                    <span class="text-gray-400">Execution Progress:</span>
+                    <span class="text-gray-600">Execution Progress:</span>
                     <span class="font-bold text-gray-700 dark:text-gray-300">{{ selectedCalendarProject.progress_percentage || 0 }}%</span>
                   </div>
                   <div class="w-full h-2 bg-gray-200 dark:bg-slate-700 rounded-full overflow-hidden">

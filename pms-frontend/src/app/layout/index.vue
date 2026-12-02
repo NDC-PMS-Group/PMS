@@ -8,40 +8,13 @@
   import { useLayoutStore } from "@/store/layout";
 
   const customizerDrawer = ref(false);
-  const isDark = ref(false);
   const layoutStore = useLayoutStore();
   const mainOffsetClass = computed(() => layoutStore.isSidebarCollapsed ? "md:ml-16" : "md:ml-72");
 
   onMounted(() => {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    isDark.value = savedTheme === 'dark';
-    applyTheme(savedTheme);
-
+    document.body.className = "text-base bg-slate-50 text-slate-900 font-sans antialiased";
     document.addEventListener("scroll", windowScroll);
   });
-
-  const applyTheme = (theme: string) => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.body.classList.add('dark:bg-slate-900', 'dark:text-slate-100');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.body.classList.remove('dark:bg-slate-900', 'dark:text-slate-100');
-    }
-    
-    // Set body classes with GitHub-inspired styling
-    document.body.setAttribute(
-      "class",
-      "text-base bg-slate-50 text-slate-900 font-sans antialiased dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200"
-    );
-  };
-
-  const toggleTheme = () => {
-    isDark.value = !isDark.value;
-    const theme = isDark.value ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
-    applyTheme(theme);
-  };
 
   const windowScroll = () => {
     const navbar = document.getElementById("page-topbar");
@@ -64,7 +37,7 @@
 
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
-    <NavBar :isDark="isDark" @toggle-theme="toggleTheme" />
+    <NavBar />
     <MenuComponent />
 
     <main :class="['pt-16 transition-all duration-300 ease-in-out min-h-screen min-w-0 max-w-full overflow-x-hidden', mainOffsetClass]">

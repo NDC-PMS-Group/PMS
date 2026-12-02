@@ -17,7 +17,6 @@ import {
 } from 'lucide-vue-next'
 
 import axiosInstance from '@/utils/axiosInstance'
-import { useLayoutStore } from '@/store/layout'
 
 // Store
 const systemSettingsStore = useSystemSettingsStore()
@@ -39,11 +38,11 @@ watch(() => formData.value.app_logo, () => {
   logoError.value = false
 })
 
-// Filtered settings: omit project_code_prefix
+// Filtered settings: omit internal settings
 const filteredSettings = computed(() => {
   const filtered: Record<string, any[]> = {}
   Object.entries(settings.value).forEach(([groupName, groupSettings]) => {
-    const items = groupSettings.filter(setting => setting.key !== 'project_code_prefix')
+    const items = groupSettings.filter(setting => !['project_code_prefix', 'app_theme'].includes(setting.key))
     if (items.length > 0) {
       filtered[groupName] = items
     }
@@ -120,13 +119,6 @@ const saveSettings = async () => {
     await systemSettingsStore.updateSettings(settingsToUpdate)
     saveSuccess.value = true
     
-    // Apply theme changes reactively if theme was updated
-    const themeSetting = settingsToUpdate.find(s => s.key === 'app_theme')
-    if (themeSetting) {
-      const layoutStore = useLayoutStore()
-      layoutStore.changeSiteMode(themeSetting.value)
-    }
-
     // Apply title changes reactively
     const nameSetting = settingsToUpdate.find(s => s.key === 'app_name')
     if (nameSetting) {
@@ -189,7 +181,7 @@ const getIconBadgeClass = (group: string) => {
 // Get group description
 const getGroupDescription = (group: string) => {
   const descriptions: Record<string, string> = {
-    general: 'Customize your application name, branding logo, active theme, and primary colors.',
+    general: 'Customize your application name, branding logo and primary colors.',
     upload: 'Set file attachment size thresholds and allowed extension restrictions.',
     notification: 'Manage globally enabled email alerts and in-app system notification behaviors.',
     system: 'Configure auto-archiving schedules, background cleanups, and trash retention rules.',
@@ -389,20 +381,6 @@ onMounted(async () => {
                   <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-normal">PNG, JPG, WEBP, SVG (max 4MB)</p>
                 </div>
               </div>
-
-              <!-- Custom String Inputs (Theme Select) -->
-              <select
-                v-else-if="setting.type === 'string' && setting.key === 'app_theme'"
-                :id="setting.key"
-                v-model="formData[setting.key]"
-                class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-semibold text-sm appearance-none cursor-pointer"
-                :style="{ backgroundImage: `url(\&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\&quot;)`, backgroundPosition: 'right 0.85rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1rem', paddingRight: '2.25rem' }"
-                :disabled="!canUpdate(permissionKey)"
-              >
-                <option value="light">☀️ Light</option>
-                <option value="dark">🌙 Dark</option>
-                <option value="system">💻 System</option>
-              </select>
 
               <!-- Custom Color Picker -->
               <div

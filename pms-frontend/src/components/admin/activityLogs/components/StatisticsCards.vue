@@ -56,7 +56,7 @@ const stats = [
     >
       <!-- Header -->
       <div class="flex items-center justify-between">
-        <span class="text-[11px] font-medium tracking-widest uppercase text-slate-400 dark:text-slate-500">
+        <span class="text-[11px] font-medium tracking-widest uppercase text-slate-600 dark:text-slate-500">
           {{ stat.label }}
         </span>
         <span :class="['w-4 h-4 opacity-60 group-hover:opacity-100 transition-opacity', stat.iconClass]">

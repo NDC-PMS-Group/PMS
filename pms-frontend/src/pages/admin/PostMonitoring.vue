@@ -71,16 +71,16 @@
       </article>
     </section>
 
-    <section class="filter-bar" :class="{ 'is-manager': isManager }" aria-label="Filter monitoring cycles">
+    <section class="filter-bar" aria-label="Filter monitoring cycles">
       <label><span>Classification</span><select v-model="filters.record_type" @change="applyFilters"><option value="">All records</option><option value="project">NDC Projects</option><option value="investment">Investments</option><option value="other">Others</option><option value="unclassified">Needs classification</option></select></label>
       <label><span>Investment lifecycle</span><select v-model="filters.investment_status" @change="applyFilters"><option value="">All stages</option><option value="under_evaluation">Under Evaluation</option><option value="board_approved">Board Approved — Awaiting Deployment</option><option value="portfolio">Investment Portfolio</option><option value="not_proceeding">Not Proceeding</option></select></label>
-      <label class="search-box"
-        ><Search /><span class="sr-only">Search projects</span
-        ><input
-          v-model.trim="filters.search"
-          placeholder="Search project, code, or proponent"
-          @keyup.enter="applyFilters"
-      /></label>
+      <label class="search-field">
+        <span>Search projects</span>
+        <span class="search-box">
+          <Search aria-hidden="true" />
+          <input v-model.trim="filters.search" placeholder="Project, code, or proponent" @keyup.enter="applyFilters" />
+        </span>
+      </label>
       <label
         ><span>Year</span
         ><select v-model="filters.year" @change="applyFilters">
@@ -995,7 +995,7 @@ onMounted(loadCycles);
   --soft: #f8fafc;
   --border: #dbe3ee;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #475569;
   min-height: 100%;
   padding: 2rem;
   background: var(--bg);
@@ -1026,6 +1026,7 @@ onMounted(loadCycles);
 }
 .page-head {
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 .page-head h1 {
@@ -1046,6 +1047,7 @@ onMounted(loadCycles);
   letter-spacing: 0.08em;
 }
 .page-actions {
+  flex-wrap: wrap;
   gap: 0.55rem;
 }
 .page-actions .button,
@@ -1182,7 +1184,7 @@ onMounted(loadCycles);
 }
 .filter-bar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
   gap: 0.65rem;
   align-items: end;
   padding: 0.8rem;
@@ -1191,11 +1193,10 @@ onMounted(loadCycles);
   border-radius: 0.45rem;
   background: var(--card);
 }
-.filter-bar.is-manager {
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-}
 .filter-actions {
+  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   min-width: 0;
   align-items: center;
   justify-content: flex-end;
@@ -1220,7 +1221,7 @@ onMounted(loadCycles);
   color: var(--text);
 }
 .search-box {
-  display: flex !important;
+  display: flex;
   min-width: 0;
   align-items: center;
   gap: 0.5rem;
@@ -1230,7 +1231,15 @@ onMounted(loadCycles);
   border-radius: 0.4rem;
   background: var(--soft);
 }
+.search-field {
+  grid-column: span 2;
+}
+.search-box:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
 .search-box svg {
+  flex: none;
   width: 1rem;
 }
 .search-box input {
@@ -1241,6 +1250,10 @@ onMounted(loadCycles);
   background: transparent;
   color: var(--text);
   outline: 0;
+}
+.search-box input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .state-card {
   display: grid;
@@ -1858,7 +1871,7 @@ onMounted(loadCycles);
   --soft: #f8fafc;
   --border: #dbe3ee;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #475569;
   position: fixed;
   inset: 0;
   z-index: 110;
@@ -2029,15 +2042,6 @@ onMounted(loadCycles);
   border: 0;
 }
 @media (max-width: 1200px) {
-  .filter-bar {
-    grid-template-columns: 1fr repeat(2, 9rem);
-  }
-  .filter-bar.is-manager {
-    grid-template-columns: repeat(3, minmax(8rem, 1fr)) auto;
-  }
-  .search-box {
-    grid-column: 1/-1;
-  }
   .compliance-grid {
     grid-template-columns: 1fr;
   }
@@ -2081,6 +2085,7 @@ onMounted(loadCycles);
   }
   .page-head {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .summary-grid {
     grid-template-columns: 1fr 1fr;
@@ -2088,18 +2093,9 @@ onMounted(loadCycles);
   .filter-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .filter-bar.is-manager {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .filter-actions {
-    grid-column: 1 / -1;
-  }
   .filter-actions .button {
     min-width: 0;
     flex: 1;
-  }
-  .search-box {
-    grid-column: 1/-1;
   }
   .cycle-head {
     grid-template-columns: 1fr;

@@ -214,7 +214,7 @@
           placeholder="name@company.com"
           class="w-full px-4 py-3 border border-slate-300 rounded-lg text-base
                 focus:outline-none focus:ring-2 focus:ring-custom-500 focus:border-transparent
-                bg-white text-slate-900 placeholder:text-slate-400
+                bg-white text-slate-900 placeholder:text-slate-600
                 transition-all duration-200
                 hover:border-slate-400"
           :disabled="isLoading"
@@ -249,7 +249,7 @@
             placeholder="Enter your password"
             class="w-full px-4 py-3 pr-12 border border-slate-300 rounded-lg text-base
                   focus:outline-none focus:ring-2 focus:ring-custom-500 focus:border-transparent
-                  bg-white text-slate-900 placeholder:text-slate-400
+                  bg-white text-slate-900 placeholder:text-slate-600
                   transition-all duration-200
                   hover:border-slate-400"
             :disabled="isLoading"

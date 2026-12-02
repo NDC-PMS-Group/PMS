@@ -60,7 +60,7 @@
                   <span v-if="log.model_id"> #{{ log.model_id }}</span>
                 </p>
               </div>
-              <span class="text-xs text-gray-400 dark:text-gray-500 shrink-0 whitespace-nowrap">
+              <span class="text-xs text-gray-600 dark:text-gray-500 shrink-0 whitespace-nowrap">
                 {{ timeAgo(log.created_at) }}
               </span>
             </div>

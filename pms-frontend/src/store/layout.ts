@@ -27,14 +27,6 @@ export const useLayoutStore = defineStore("layout-store", {
     isMobileSidebarOpen: false,
   }),
   actions: {
-    changeSiteMode(mode: string) {
-      this.mode = mode;
-      this.topBarColor = mode;
-      this.sideBarColor = mode;
-      setAttribute("data-mode", this.mode);
-      setAttribute("data-topbar", this.mode);
-      setAttribute("data-sidebar", this.mode);
-    },
     changeLayoutType(layoutType: string) {
       this.layoutType = layoutType;
       if (layoutType === LAYOUTS.HORIZONTAL) {
@@ -91,6 +83,6 @@ export const useLayoutStore = defineStore("layout-store", {
   persist: {
     key: 'layout-store',
     storage: localStorage,
-    paths: ['mode', 'isSidebarCollapsed', 'isMobileSidebarOpen'] // Only persist these specific states
+    pick: ['isSidebarCollapsed', 'isMobileSidebarOpen']
   }
 })

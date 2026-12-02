@@ -110,16 +110,16 @@ const indicatorSize = computed(() => {
 const bgClass = computed(() => {
   const str = initials.value || '?'
   const colors = [
-    'bg-blue-500',
-    'bg-indigo-500',
-    'bg-purple-500',
-    'bg-pink-500',
-    'bg-rose-500',
-    'bg-orange-500',
-    'bg-amber-500',
-    'bg-teal-500',
-    'bg-cyan-500',
-    'bg-green-600',
+    'bg-blue-700',
+    'bg-indigo-700',
+    'bg-purple-700',
+    'bg-pink-700',
+    'bg-rose-700',
+    'bg-orange-700',
+    'bg-amber-700',
+    'bg-teal-700',
+    'bg-cyan-700',
+    'bg-green-700',
   ]
   // Simple hash from char codes
   const hash = str.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)

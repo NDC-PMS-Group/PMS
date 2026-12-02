@@ -742,7 +742,7 @@ const submit = async () => {
   --card: #ffffff;
   --border: #e2e8f0;
   --text: #0f172a;
-  --muted: #64748b;
+  --muted: #475569;
   --accent: #2563eb;
   --c-subtle: #f1f5f9;
   --c-hover: #f8fafc;

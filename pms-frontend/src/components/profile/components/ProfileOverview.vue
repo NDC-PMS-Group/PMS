@@ -137,7 +137,7 @@
                 {{ log.description }}
               </p>
             </div>
-            <span class="text-xs text-gray-400 dark:text-gray-500 shrink-0">
+            <span class="text-xs text-gray-600 dark:text-gray-500 shrink-0">
               {{ timeAgo(log.created_at) }}
             </span>
           </li>

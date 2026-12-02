@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import { ref, computed } from "vue";
   import { logo } from "@/assets/images/utils";
-  import { Search, Menu, Moon, Sun, ChevronLeft } from "lucide-vue-next";
+  import { Search, Menu, ChevronLeft } from "lucide-vue-next";
   import Profile from "@/app/layout/navbar/Profile.vue";
   import Notification from "@/app/layout/navbar/Notification.vue";
   import { useLayoutStore } from "@/store/layout";
@@ -11,11 +11,6 @@
   const systemSettingsStore = useSystemSettingsStore();
   const activeLogo = computed(() => resolveImageUrl(systemSettingsStore.publicSettings.app_logo) || logo);
 
-  const props = defineProps<{
-    isDark: boolean;
-  }>();
-
-  const emit = defineEmits(['toggle-theme']);
   const layoutStore = useLayoutStore();
 
   const isSearchFocused = ref(false);
@@ -31,10 +26,6 @@
     if (searchQuery.value.trim()) {
       console.log("Searching for:", searchQuery.value);
     }
-  };
-
-  const toggleTheme = () => {
-    emit('toggle-theme');
   };
 
   const toggleSidebar = () => {
@@ -110,7 +101,7 @@
               class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 transition-all duration-200"
             />
             <div class="absolute inset-y-0 right-0 flex items-center pr-2">
-              <kbd class="inline-flex items-center px-1.5 py-0.5 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
+              <kbd class="inline-flex items-center px-1.5 py-0.5 text-xs font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
                 ⌘K
               </kbd>
             </div>
@@ -127,16 +118,6 @@
           :title="layoutStore.isMobileSidebarOpen ? 'Close menu' : 'Open menu'"
         >
           <Search class="w-5 h-5 text-slate-700 dark:text-slate-300" />
-        </button>
-
-        <!-- Theme Toggle -->
-        <button
-          @click="toggleTheme"
-          class="p-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative group"
-          :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-        >
-          <Moon v-if="!isDark" class="w-5 h-5 text-slate-700 group-hover:text-blue-600 transition-colors" />
-          <Sun v-else class="w-5 h-5 text-slate-300 group-hover:text-yellow-400 transition-colors" />
         </button>
 
         <!-- Notifications -->

@@ -145,7 +145,7 @@ const handleSubmit = () => {
               {{ opt.label }}
             </option>
           </select>
-          <p class="mt-1.5 text-xs text-slate-400 dark:text-slate-550">
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
             This groups the step with its corresponding checklist documents and tasks.
           </p>
         </div>

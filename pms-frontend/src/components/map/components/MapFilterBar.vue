@@ -373,26 +373,26 @@ const disabledSelectClass = `${selectClass} opacity-50 cursor-not-allowed`
 <style scoped>
 .filter-pill {
   @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
-         border border-gray-200 dark:border-gray-600
-         bg-white dark:bg-gray-800
-         text-gray-600 dark:text-gray-300
-         hover:border-blue-400 dark:hover:border-blue-500
-         hover:text-blue-600 dark:hover:text-blue-400
+         border border-gray-200
+         bg-white
+         text-gray-600
+         hover:border-blue-400
+         hover:text-blue-600
          transition-all duration-150 cursor-pointer;
 }
 .filter-pill.active {
-  @apply bg-blue-600 border-blue-600 text-white dark:bg-blue-500 dark:border-blue-500;
+  @apply bg-blue-600 border-blue-600 text-white;
 }
 .pill-count {
-  @apply bg-black/10 dark:bg-white/15 text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none;
+  @apply bg-black/10 text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none;
 }
 .filter-pill.active .pill-count {
   @apply bg-white/20;
 }
 .search-filter {
-  @apply inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs text-gray-600 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300;
+  @apply inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs text-gray-600;
 }
 .search-filter input {
-  @apply w-48 bg-transparent outline-none placeholder:text-gray-400;
+  @apply w-48 bg-transparent outline-none placeholder:text-gray-600;
 }
 </style>

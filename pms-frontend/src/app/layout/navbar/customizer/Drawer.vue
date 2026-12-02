@@ -10,7 +10,6 @@ import { useLayoutStore } from "@/store/layout";
 import {
   LAYOUTS,
   LAYOUT_WIDTH,
-  SITE_MODE,
   TOP_BAR,
   SIDEBAR_SIZE,
   SIDEBAR_COLOR,
@@ -39,15 +38,6 @@ const skinLayoutType = computed({
   },
   set(newVal: string) {
     layoutStore.value.changeSkinLayout(newVal);
-  }
-});
-
-const siteMode = computed({
-  get() {
-    return layoutStore.value.mode;
-  },
-  set(newVal: string) {
-    layoutStore.value.changeSiteMode(newVal);
   }
 });
 
@@ -196,30 +186,6 @@ watch(isDarkTopBarAndSidebar, (newVal: boolean) => {
           <SkinBordered />
           <h5 class="mt-2 text-center text-15">Bordered</h5>
         </div>
-      </div>
-    </div>
-    <div class="mt-6">
-      <!-- data-mode="" -->
-      <h5 class="mb-3 underline capitalize text-15">Light & Dark</h5>
-      <div class="flex gap-3">
-        <Button
-          :value="SITE_MODE.LIGHT"
-          :class="{
-            active: siteMode === SITE_MODE.LIGHT
-          }"
-          @click="siteMode = SITE_MODE.LIGHT"
-        >
-          Light Mode
-        </Button>
-        <Button
-          :value="SITE_MODE.DARK"
-          :class="{
-            active: siteMode === SITE_MODE.DARK
-          }"
-          @click="siteMode = SITE_MODE.DARK"
-        >
-          Dark Mode
-        </Button>
       </div>
     </div>
     <div class="mt-6">

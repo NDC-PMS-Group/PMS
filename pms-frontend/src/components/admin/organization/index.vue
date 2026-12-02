@@ -115,7 +115,7 @@ onActivated(() => {
           Manage users, roles, and account status
         </p>
       </div>
-      <div class="flex items-center space-x-2 text-gray-400 dark:text-gray-500">
+      <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-500">
         <Users :size="20" />
         <span class="text-sm font-medium">
           {{ pagination?.total ?? 0 }} user{{ (pagination?.total ?? 0) !== 1 ? 's' : '' }}

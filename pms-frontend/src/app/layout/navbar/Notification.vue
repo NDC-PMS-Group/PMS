@@ -223,13 +223,13 @@ onBeforeUnmount(() => {
   --np-border: #e2e8f0;
   --np-border-soft: #f1f5f9;
   --np-text: #0f172a;
-  --np-sub: #64748b;
-  --np-muted: #94a3b8;
+  --np-sub: #475569;
+  --np-muted: #475569;
   --np-icon-bg: #f1f5f9;
   --np-icon: #2563eb;
   --np-hover: #f8fafc;
   --np-unread: #eff6ff;
-  width: 21rem;
+  width: min(21rem, calc(100vw - 1rem));
   overflow: hidden;
   border: 1px solid var(--np-border);
   border-radius: 0.75rem;
