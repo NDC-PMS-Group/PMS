@@ -166,65 +166,75 @@ const handleSubmit = async () => {
 
 <template>
   <div class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950">
+    <div
+      role="dialog"
+      aria-labelledby="default-requirement-title"
+      class="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950"
+    >
       <!-- Header -->
-      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-850">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-6 py-4 dark:border-slate-850">
+        <h3 id="default-requirement-title" class="min-w-0 break-words text-lg font-bold text-slate-900 dark:text-white">
           {{ requirement?.id ? 'Edit Checklist Document' : 'Add Required Document' }}
         </h3>
         <button
+          type="button"
+          aria-label="Close form"
           @click="emit('close')"
-          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+          class="shrink-0 rounded-lg p-1.5 text-slate-600 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
         >
           <X :size="20" />
         </button>
       </div>
 
       <!-- Form -->
-      <form @submit.prevent="handleSubmit" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+      <form @submit.prevent="handleSubmit" class="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
         <!-- Group Name -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Requirement Group / Phase</label>
+          <label for="default-requirement-group-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Requirement Group / Phase</label>
           <input
+            id="default-requirement-group-name"
             v-model="form.group_name"
             type="text"
             required
             placeholder="e.g. 1. Intake Pack or 4. Feasibility Study"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         <!-- Item Name -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Document Name / Description</label>
+          <label for="default-requirement-item-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Document Name / Description</label>
           <input
+            id="default-requirement-item-name"
             v-model="form.item_name"
             type="text"
             required
             placeholder="e.g. Letter of Intent (LOI) signed by representative"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         <!-- Source Reference / Document -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Source Document / Reference</label>
+          <label for="default-requirement-source-document" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Source Document / Reference</label>
           <input
+            id="default-requirement-source-document"
             v-model="form.source_document"
             type="text"
             placeholder="e.g. SPG SOI Annex A or BDG Checklist"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         <!-- Owner & Stage Section -->
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Responsible Side</label>
+            <label for="default-requirement-owner-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Responsible Side</label>
             <select
+              id="default-requirement-owner-type"
               v-model="form.owner_type"
               @change="handleOwnerChange"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in ownerOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -232,22 +242,24 @@ const handleSubmit = async () => {
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Responsible Role</label>
+            <label for="default-requirement-responsible-role-id" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Responsible Role</label>
             <select
+              id="default-requirement-responsible-role-id"
               v-model="form.responsible_role_id"
               :required="form.owner_type === 'internal'"
               :disabled="form.owner_type !== 'internal'"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-950"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:disabled:bg-slate-950"
             >
               <option :value="null">{{ form.owner_type === 'internal' ? 'Select role' : 'Not applicable' }}</option>
               <option v-for="role in roles" :key="role.id" :value="role.id">{{ role.name }}</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
+            <label for="default-requirement-soi-section" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
             <select
+              id="default-requirement-soi-section"
               v-model="form.soi_section"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in sectionOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -257,12 +269,13 @@ const handleSubmit = async () => {
         </div>
 
         <!-- Visibility & Gate Steps -->
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visibility</label>
+            <label for="default-requirement-visibility" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visibility</label>
             <select
+              id="default-requirement-visibility"
               v-model="form.visibility"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in visibilityOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -270,10 +283,11 @@ const handleSubmit = async () => {
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Workflow Gate Step</label>
+            <label for="default-requirement-gate-step" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Workflow Gate Step</label>
             <select
+              id="default-requirement-gate-step"
               v-model="form.gate_step"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in gateStepOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -283,17 +297,18 @@ const handleSubmit = async () => {
         </div>
 
         <!-- Sort Order & SVF / Required flags -->
-        <div class="grid grid-cols-3 gap-4 items-center">
+        <div class="grid grid-cols-1 items-center gap-4 sm:grid-cols-3">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Sort Order</label>
+            <label for="default-requirement-sort-order" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Sort Order</label>
             <input
+              id="default-requirement-sort-order"
               v-model.number="form.sort_order"
               type="number"
               required
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             />
           </div>
-          <div class="pt-6">
+          <div class="sm:pt-6">
             <label class="flex items-center gap-2 cursor-pointer">
               <input
                 v-model="form.is_required"
@@ -303,7 +318,7 @@ const handleSubmit = async () => {
               <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Mandatory</span>
             </label>
           </div>
-          <div class="pt-6">
+          <div class="sm:pt-6">
             <label class="flex items-center gap-2 cursor-pointer">
               <input
                 v-model="form.svf_only"
@@ -331,7 +346,7 @@ const handleSubmit = async () => {
                   {{ form.template_file_path.split('/').pop() }}
                 </span>
               </div>
-              <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full dark:bg-green-950/40 dark:text-green-400 flex items-center gap-1">
+              <span class="shrink-0 text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-full dark:bg-green-950/40 dark:text-green-400 flex items-center gap-1">
                 <CheckCircle :size="10" /> Ready
               </span>
             </div>

@@ -67,31 +67,38 @@ const handleSubmit = () => {
 
 <template>
   <div class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950">
+    <div
+      role="dialog"
+      aria-labelledby="workflow-step-title"
+      class="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950"
+    >
       <!-- Header -->
-      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-850">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-6 py-4 dark:border-slate-850">
+        <h3 id="workflow-step-title" class="min-w-0 break-words text-lg font-bold text-slate-900 dark:text-white">
           {{ step?.id ? 'Edit Workflow Step' : 'Add Workflow Step' }}
         </h3>
         <button
+          type="button"
+          aria-label="Close form"
           @click="emit('close')"
-          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+          class="shrink-0 rounded-lg p-1.5 text-slate-600 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
         >
           <X :size="20" />
         </button>
       </div>
 
       <!-- Form -->
-      <form @submit.prevent="handleSubmit" class="p-6 space-y-4">
+      <form @submit.prevent="handleSubmit" class="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
         <!-- Step Name -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Step Name</label>
+          <label for="workflow-step-step-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Step Name</label>
           <input
+            id="workflow-step-step-name"
             v-model="form.step_name"
             type="text"
             required
             placeholder="e.g. Pre-screening / Completeness Check"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-950"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-950"
           />
         </div>
 
@@ -105,17 +112,18 @@ const handleSubmit = () => {
             min="1"
             max="365"
             placeholder="No SLA"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-950"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:border-blue-500 dark:focus:ring-blue-950"
           />
         </div>
 
         <!-- Role & Step Order -->
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Assigned Role</label>
+            <label for="workflow-step-role-id" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Assigned Role</label>
             <select
+              id="workflow-step-role-id"
               v-model="form.role_id"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="role in availableRoles" :key="role.id" :value="role.id">
                 {{ role.name }}
@@ -123,23 +131,25 @@ const handleSubmit = () => {
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Step Order</label>
+            <label for="workflow-step-step-order" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Step Order</label>
             <input
+              id="workflow-step-step-order"
               v-model.number="form.step_order"
               type="number"
               min="1"
               required
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             />
           </div>
         </div>
 
         <!-- SOI Phase Section -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
+          <label for="workflow-step-soi-section" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
           <select
+            id="workflow-step-soi-section"
             v-model="form.soi_section"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
           >
             <option v-for="opt in sectionOptions" :key="opt.value" :value="opt.value">
               {{ opt.label }}
@@ -167,7 +177,7 @@ const handleSubmit = () => {
           </label>
         </div>
 
-        <div class="flex items-center gap-6 pt-2">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
           <label class="flex items-center gap-2.5 cursor-pointer">
             <input
               v-model="form.is_required"

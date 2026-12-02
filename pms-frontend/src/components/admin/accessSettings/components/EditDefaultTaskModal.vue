@@ -126,51 +126,60 @@ const handleSubmit = async () => {
 
 <template>
   <div class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950">
+    <div
+      role="dialog"
+      aria-labelledby="default-task-title"
+      class="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950"
+    >
       <!-- Header -->
-      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4 dark:border-slate-850">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-6 py-4 dark:border-slate-850">
+        <h3 id="default-task-title" class="min-w-0 break-words text-lg font-bold text-slate-900 dark:text-white">
           {{ task?.id ? 'Edit Default Task' : 'Add Default Task' }}
         </h3>
         <button
+          type="button"
+          aria-label="Close form"
           @click="emit('close')"
-          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+          class="shrink-0 rounded-lg p-1.5 text-slate-600 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-900 dark:hover:text-slate-200"
         >
           <X :size="20" />
         </button>
       </div>
 
       <!-- Form -->
-      <form @submit.prevent="handleSubmit" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+      <form @submit.prevent="handleSubmit" class="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
         <!-- Title -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Task Title</label>
+          <label for="default-task-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Task Title</label>
           <input
+            id="default-task-title"
             v-model="form.title"
             type="text"
             required
             placeholder="e.g. Conduct pre-screening / KYC meeting"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         <!-- Description -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Description / Notes</label>
+          <label for="default-task-description" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Description / Notes</label>
           <textarea
+            id="default-task-description"
             v-model="form.description"
             rows="3"
             placeholder="Provide context, details, or checklist instructions for this task..."
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
           ></textarea>
         </div>
 
         <!-- Parent Task Link -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Parent Task (Create Subtask)</label>
+          <label for="default-task-parent-task-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Parent Task (Create Subtask)</label>
           <select
+            id="default-task-parent-task-title"
             v-model="form.parent_task_title"
-            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
           >
             <option :value="null">None (Is a Parent Task)</option>
             <option v-for="t in filteredParentTasks" :key="t.id" :value="t.title">
@@ -180,12 +189,13 @@ const handleSubmit = async () => {
         </div>
 
         <!-- Role & Section -->
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Assigned Role</label>
+            <label for="default-task-assigned-role" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Assigned Role</label>
             <select
+              id="default-task-assigned-role"
               v-model="form.assigned_role"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in roleOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -193,10 +203,11 @@ const handleSubmit = async () => {
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
+            <label for="default-task-soi-section" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">SOI Phase / Section</label>
             <select
+              id="default-task-soi-section"
               v-model="form.soi_section"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in sectionOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -206,12 +217,13 @@ const handleSubmit = async () => {
         </div>
 
         <!-- Task Type & Priority -->
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Task Type</label>
+            <label for="default-task-task-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Task Type</label>
             <select
+              id="default-task-task-type"
               v-model="form.task_type"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
             >
               <option :value="null">Default</option>
               <option v-for="opt in typeOptions" :key="opt.value" :value="opt.value">
@@ -220,10 +232,11 @@ const handleSubmit = async () => {
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Priority</label>
+            <label for="default-task-priority" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Priority</label>
             <select
+              id="default-task-priority"
               v-model="form.priority"
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
             >
               <option v-for="opt in priorityOptions" :key="opt.value" :value="opt.value">
                 {{ opt.label }}
@@ -235,15 +248,16 @@ const handleSubmit = async () => {
         <!-- Timeline & Milestone -->
         <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem] sm:items-start">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Day From Application</label>
+            <label for="default-task-days" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Day From Application</label>
             <input
+              id="default-task-days"
               v-model.number="form.days"
               type="number"
               min="0"
               required
-              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100 dark:border-slate-880 dark:bg-slate-900 dark:text-white"
             />
-            <p class="mt-1 text-[10px] leading-4 text-slate-400">Day 10 means due 10 calendar days after the application date.</p>
+            <p class="mt-1 text-xs leading-5 text-slate-600">Day 10 means due 10 calendar days after the application date.</p>
           </div>
           <div class="sm:pt-6">
             <label class="flex min-h-[42px] cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 transition hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700 dark:hover:bg-blue-950/20">
@@ -254,7 +268,7 @@ const handleSubmit = async () => {
               />
               <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Milestone</span>
             </label>
-            <p class="mt-1 text-[10px] leading-4 text-slate-400">Mark this as a key workflow date.</p>
+            <p class="mt-1 text-xs leading-5 text-slate-600">Mark this as a key workflow date.</p>
           </div>
         </div>
 

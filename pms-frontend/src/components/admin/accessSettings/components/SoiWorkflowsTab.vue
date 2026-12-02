@@ -991,12 +991,14 @@ const sectionLabels: Record<string, string> = {
 
     <div v-if="showWorkflowModal" class="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
       <form
-        class="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
+        role="dialog"
+        aria-labelledby="workflow-form-title"
+        class="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-950"
         @submit.prevent="saveWorkflow"
       >
-        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
+        <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 id="workflow-form-title" class="text-lg font-bold text-slate-900 dark:text-white">
               {{ editingWorkflow ? 'Edit Workflow' : 'Add Workflow' }}
             </h3>
             <p v-if="editingWorkflow" class="mt-0.5 text-xs text-slate-500">
@@ -1013,7 +1015,7 @@ const sectionLabels: Record<string, string> = {
           </button>
         </div>
 
-        <div class="space-y-4 p-6">
+        <div class="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
           <div>
             <label for="workflow-display-name" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Workflow Name</label>
             <input
@@ -1080,7 +1082,7 @@ const sectionLabels: Record<string, string> = {
           </label>
         </div>
 
-        <div class="flex justify-end gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+        <div class="flex shrink-0 flex-wrap justify-end gap-3 border-t border-slate-200 px-6 py-4 dark:border-slate-800">
           <button type="button" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 dark:border-slate-800 dark:text-slate-300" @click="showWorkflowModal = false">
             Cancel
           </button>
